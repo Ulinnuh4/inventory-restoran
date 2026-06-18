@@ -326,3 +326,63 @@ a.stat-card:hover {
     padding-left: 38px;
     height: 42px;
 }
+
+/* ===== RESPONSIVE MOBILE ===== */
+
+/* Tombol hamburger (sembunyi di desktop) */
+.btn-hamburger {
+    display: none;
+    background: transparent;
+    border: none;
+    color: #fff;
+    font-size: 1.5rem;
+    margin-right: 14px;
+    padding: 0;
+    line-height: 1;
+}
+
+/* Overlay gelap saat sidebar terbuka di mobile */
+.sidebar-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.45);
+    z-index: 1090;
+}
+.sidebar-overlay.show { display: block; }
+
+@media (max-width: 991px) {
+    /* Tampilkan hamburger */
+    .btn-hamburger { display: inline-flex; align-items: center; }
+
+    /* Sidebar jadi panel geser dari kiri, default tersembunyi */
+    .sidebar-k {
+        transform: translateX(-100%);
+        transition: transform .25s ease;
+        z-index: 1095;
+        box-shadow: 0 0 30px rgba(0,0,0,.15);
+    }
+    .sidebar-k.show { transform: translateX(0); }
+
+    /* Konten full-width, tidak lagi digeser sidebar */
+    .content-k {
+        margin-left: 0;
+        padding: 18px 16px;
+    }
+
+    /* Nama user di topbar disembunyikan biar muat, ikon tetap */
+    .topbar-k .user-chip span,
+    .topbar-k .user-chip .role-text { display: none; }
+}
+
+/* Tabel bisa di-scroll horizontal di layar sempit (sudah pakai
+   .table-responsive di Bootstrap, ini penegasan) */
+@media (max-width: 767px) {
+    .page-head h1 { font-size: 1.25rem; }
+    .table { font-size: .82rem; }
+    .table thead th, .table tbody td { padding: 10px 12px; }
+
+    /* Form filter & header yang tadinya sejajar jadi menumpuk */
+    .page-head { flex-direction: column; align-items: stretch; }
+    .page-head .btn { width: 100%; }
+}

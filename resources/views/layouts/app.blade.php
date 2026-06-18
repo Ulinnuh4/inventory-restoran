@@ -22,15 +22,20 @@
 
 {{-- ===== TOPBAR HITAM ===== --}}
 <div class="topbar-k">
+    {{-- Tombol hamburger (muncul di mobile) --}}
+    <button class="btn-hamburger" id="btnSidebarToggle" type="button">
+        <i class="bi bi-list"></i>
+    </button>
+
     <a href="{{ url('/dashboard') }}" class="brand-box text-decoration-none">
-    <img src="{{ asset('images/katsukai2.png') }}" alt="Logo" class="brand-logo">
-    <span class="brand-name">Katsukai</span>
+        <img src="{{ asset('images/katsukai2.png') }}" alt="Logo" class="brand-logo">
+        <span class="brand-name">Katsukai</span>
     </a>
 
     <div class="user-menu dropdown">
         <a href="#" class="user-chip dropdown-toggle" data-bs-toggle="dropdown">
             <i class="bi bi-person-circle"></i>
-            {{ auth()->user()->name ?? 'Pengguna' }}
+            <span class="user-name">{{ auth()->user()->name ?? 'Pengguna' }}</span>
         </a>
         <ul class="dropdown-menu dropdown-menu-end">
             <li>
@@ -99,6 +104,9 @@
     @endif
 </div>
 
+{{-- Overlay gelap untuk mobile --}}
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
 {{-- ===== KONTEN ===== --}}
 <div class="content-k">
 
@@ -130,8 +138,7 @@
     @yield('content')
 </div>
 
-{{-- ===== Scripts ===== --}}
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+{{-- ===== Modal Konfirmasi Hapus Global ===== --}}
 <div class="modal fade" id="modalKonfirmasiHapus" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
@@ -157,20 +164,45 @@
     </div>
 </div>
 
+{{-- ===== Scripts ===== --}}
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
 <script>
     document.addEventListener('DOMContentLoaded', function () {
+        // ===== Sidebar toggle (mobile) =====
+        const sidebar = document.querySelector('.sidebar-k');
+        const overlay = document.getElementById('sidebarOverlay');
+        const btnToggle = document.getElementById('btnSidebarToggle');
+
+        function openSidebar() {
+            sidebar.classList.add('show');
+            overlay.classList.add('show');
+        }
+        function closeSidebar() {
+            sidebar.classList.remove('show');
+            overlay.classList.remove('show');
+        }
+
+        if (btnToggle) btnToggle.addEventListener('click', openSidebar);
+        if (overlay) overlay.addEventListener('click', closeSidebar);
+
+        document.querySelectorAll('.sidebar-k .nav-link').forEach(function (link) {
+            link.addEventListener('click', function () {
+                if (window.innerWidth <= 991) closeSidebar();
+            });
+        });
+
+        // ===== Modal konfirmasi hapus global =====
         const modalEl = document.getElementById('modalKonfirmasiHapus');
         const modal = new bootstrap.Modal(modalEl);
         const btnHapus = document.getElementById('konfirmasiHapusBtn');
         let formTarget = null;
 
-        // Tangkap semua form yang ditandai data-confirm-delete
         document.querySelectorAll('form[data-confirm-delete]').forEach(function (form) {
             form.addEventListener('submit', function (e) {
                 e.preventDefault();
                 formTarget = form;
 
-                // Pesan kustom opsional dari atribut
                 const pesan = form.getAttribute('data-confirm-pesan');
                 document.getElementById('konfirmasiPesan').textContent =
                     pesan || 'Data yang dihapus tidak bisa dikembalikan.';
@@ -179,7 +211,6 @@
             });
         });
 
-        // Tombol Hapus di modal -> submit form aslinya
         btnHapus.addEventListener('click', function () {
             if (formTarget) formTarget.submit();
         });
