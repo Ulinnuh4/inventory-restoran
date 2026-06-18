@@ -1,0 +1,180 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+:root {
+    --bg-main: #f7f3ef;
+    --card-bg: #fffdfb;
+    --text-main: #171717;
+    --text-soft: #6d655f;
+    --line: #ded4cb;
+    --orange: #f05a24;
+    --black-soft: #202020;
+    --black-hover: #111111;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--bg-main);
+    color: var(--text-main);
+}
+
+.auth-wrapper {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.login-box {
+    width: 100%;
+    max-width: 420px;
+    background: var(--card-bg);
+    border: 1px solid #d3c7bd;
+    border-radius: 16px;
+    padding: 34px 34px 36px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.05);
+}
+
+.login-header {
+    text-align: center;
+}
+
+.login-logo {
+    width: 135px;
+    display: block;
+    margin: 0 auto 18px;
+}
+
+.login-title {
+    margin: 0;
+    font-size: 1.55rem;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.login-subtitle {
+    margin: 7px 0 0;
+    font-size: 0.95rem;
+    color: var(--text-soft);
+}
+
+.login-divider {
+    height: 1px;
+    background: repeating-linear-gradient(
+        to right,
+        #d8cec5,
+        #d8cec5 6px,
+        transparent 6px,
+        transparent 12px
+    );
+    margin: 26px 0;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-label {
+    display: inline-block;
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.form-input {
+    width: 100%;
+    height: 46px;
+    border: 1px solid #b9afa7;
+    border-radius: 8px;
+    background: #ffffff;
+    padding: 0 14px;
+    font-size: 0.95rem;
+    outline: none;
+    transition: 0.2s ease;
+}
+
+.form-input:focus {
+    border-color: var(--orange);
+    box-shadow: 0 0 0 3px rgba(240, 90, 36, 0.13);
+}
+
+.form-input::placeholder {
+    color: #9b938d;
+}
+
+.form-options {
+    margin-top: -2px;
+    margin-bottom: 20px;
+}
+
+.remember-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 0.92rem;
+    color: var(--text-soft);
+    cursor: pointer;
+}
+
+.remember-wrap input[type="checkbox"] {
+    width: 15px;
+    height: 15px;
+    accent-color: var(--orange);
+}
+
+.btn-primary-login {
+    width: 100%;
+    height: 48px;
+    border: none;
+    border-radius: 8px;
+    background: var(--black-soft);
+    color: #ffffff;
+    font-size: 0.98rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.btn-primary-login:hover {
+    background: var(--black-hover);
+}
+
+.input-error {
+    margin-top: 7px;
+    font-size: 0.85rem;
+    color: #d62828;
+}
+
+.is-invalid {
+    border-color: #d62828 !important;
+}
+
+@media (max-width: 576px) {
+    .login-box {
+        max-width: 360px;
+        padding: 28px 24px 30px;
+    }
+
+    .login-logo {
+        width: 120px;
+    }
+
+    .login-title {
+        font-size: 1.35rem;
+    }
+}   
